@@ -146,15 +146,27 @@
         <div class="logo">
             <h4><i class="fas fa-calculator"></i> FO Portal</h4>
         </div>
+        <div class="p-3">
+            <form th:action="@{/search}" method="get" class="d-flex">
+                <input class="form-control me-2" type="search" name="keyword" placeholder="Search..." aria-label="Search">
+                <button class="btn btn-outline-light" type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
         <ul class="nav flex-column sidebar-nav">
             <li class="nav-item">
-                <a class="nav-link active" href="/FinanceOfficer/dashboard">
+                <a class="nav-link active" href="/fo/dashboard">
                     <i class="fas fa-tachometer-alt"></i>
                     <span>Dashboard</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="/messages/inbox">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/fo/applications">
                     <i class="fas fa-file-invoice-dollar"></i>
                     <span>Calculate Premiums</span>
                 </a>
@@ -194,7 +206,7 @@
 
         <div class="row g-4">
             <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-                <a href="#" class="stat-card">
+                <a href="/fo/applications" class="stat-card">
                     <div class="icon"><i class="fas fa-file-invoice-dollar"></i></div>
                     <h5>Premium Calculations</h5>
                     <p>Calculate and finalize premiums for new policies.</p>

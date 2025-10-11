@@ -71,4 +71,34 @@ public class UserService {
 
         return savedUser;
     }
+
+    public java.util.List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+
+    @Transactional
+    public User createStaffUser(User user, int roleId) {
+        Role staffRole = roleRepository.findById(roleId).orElse(null);
+        if (staffRole == null) {
+            // Handle error, role not found
+            return null;
+        }
+        user.setRole(staffRole);
+        user.setActive(true);
+        return userRepository.save(user);
+    }
+
+    public void deactivateUser(int userId) {
+        User user = userRepository.findById(userId).orElse(null);
+        if (user != null) {
+            user.setActive(false);
+            userRepository.save(user);
+        }
+    }
+
+    public java.util.List<User> searchUsers(String keyword) {
+        return userRepository.findAll().stream()
+                .filter(user -> user.getUsername().contains(keyword) || user.getFirstName().contains(keyword) || user.getLastName().contains(keyword))
+                .collect(java.util.stream.Collectors.toList());
+    }
 }

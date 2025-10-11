@@ -168,15 +168,27 @@
         <div class="logo">
             <h4><i class="fas fa-headset"></i> CSE Portal</h4>
         </div>
+        <div class="p-3">
+            <form th:action="@{/search}" method="get" class="d-flex">
+                <input class="form-control me-2" type="search" name="keyword" placeholder="Search..." aria-label="Search">
+                <button class="btn btn-outline-light" type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
         <ul class="nav flex-column sidebar-nav">
             <li class="nav-item">
-                <a class="nav-link active" href="/CustomerServiceExecutive/dashboard">
+                <a class="nav-link active" href="/cse/dashboard">
                     <i class="fas fa-tachometer-alt"></i>
                     <span>Dashboard</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="/messages/inbox">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/cse/create-customer">
                     <i class="fas fa-user-plus"></i>
                     <span>Create Customer Profile</span>
                 </a>
@@ -236,7 +248,7 @@
                 </a>
             </div>
             <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                <a href="#" class="stat-card">
+                <a href="/cse/create-customer" class="stat-card">
                     <div class="icon"><i class="fas fa-user-plus"></i></div>
                     <h5>Create New Customer</h5>
                     <p>Onboard new customers into the system.</p>

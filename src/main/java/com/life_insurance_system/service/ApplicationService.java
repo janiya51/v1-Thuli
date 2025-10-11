@@ -20,12 +20,22 @@ public class ApplicationService {
     }
 
     public Application createApplication(Application application) {
-        application.setSubmissionDate(Timestamp.from(Instant.now()));
-        application.setCurrentStatus(Application.ApplicationStatus.Submitted);
+        if (application.getApplicationId() == 0) {
+            application.setSubmissionDate(Timestamp.from(Instant.now()));
+            application.setCurrentStatus(Application.ApplicationStatus.Submitted);
+        }
         return applicationRepository.save(application);
     }
 
     public List<Application> getAllApplications() {
         return applicationRepository.findAll();
+    }
+
+    public Application getApplicationById(int id) {
+        return applicationRepository.findById(id).orElse(null);
+    }
+
+    public Application updateApplication(Application application) {
+        return applicationRepository.save(application);
     }
 }
