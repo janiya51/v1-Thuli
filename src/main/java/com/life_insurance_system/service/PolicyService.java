@@ -32,4 +32,10 @@ public class PolicyService {
     public Policy getPolicyById(int id) {
         return policyRepository.findById(id).orElse(null);
     }
+
+    public List<Policy> getActivePoliciesByUser(com.life_insurance_system.model.User user) {
+        return policyRepository.findByApplicationUser(user).stream()
+                .filter(p -> p.getPolicyStatus() == Policy.PolicyStatus.Active)
+                .collect(java.util.stream.Collectors.toList());
+    }
 }

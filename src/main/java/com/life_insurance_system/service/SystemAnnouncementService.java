@@ -24,4 +24,16 @@ public class SystemAnnouncementService {
     public SystemAnnouncement createAnnouncement(SystemAnnouncement announcement) {
         return systemAnnouncementRepository.save(announcement);
     }
+
+    public SystemAnnouncement getAnnouncementById(int id) {
+        return systemAnnouncementRepository.findById(id).orElse(null);
+    }
+
+    public void deleteAnnouncement(int id) {
+        systemAnnouncementRepository.deleteById(id);
+    }
+
+    public SystemAnnouncement updateAnnouncement(SystemAnnouncement announcement) {
+        return systemAnnouncementRepository.save(announcement);
+    }
 }

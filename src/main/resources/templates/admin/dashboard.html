@@ -172,19 +172,23 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="/admin/disputes">
                     <i class="fas fa-gavel"></i>
                     <span>Manage Policy Disputes</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="/isa/audit-logs">
                     <i class="fas fa-history"></i>
                     <span>View User Activity</span>
                 </a>
             </li>
         </ul>
         <div class="logout-section">
+             <a class="nav-link text-center" href="/profile">
+                <i class="fas fa-user-circle"></i>
+                <span>My Profile</span>
+            </a>
              <a class="nav-link text-center" href="/logout">
                 <i class="fas fa-sign-out-alt"></i>
                 <span>Logout</span>
@@ -193,9 +197,15 @@
     </div>
 
     <div class="main-content">
-        <header class="page-header">
-            <h1 class="h2">HR & Admin Manager Dashboard</h1>
-            <p>Welcome, <span th:text="${session.user != null ? session.user.firstName : 'Admin'}"></span>! Oversee staff and manage disputes.</p>
+        <header class="page-header d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="h2">HR & Admin Manager Dashboard</h1>
+                <p>Welcome! Oversee staff and manage disputes.</p>
+            </div>
+            <div class="text-end">
+                <h5 class="mb-0" th:text="${session.user != null ? session.user.firstName + ' ' + session.user.lastName : 'Admin'}"></h5>
+                <small class="text-muted" th:text="${session.user != null ? session.user.role.roleName : 'Role'}"></small>
+            </div>
         </header>
 
         <div class="row g-4">
@@ -207,14 +217,14 @@
                 </a>
             </div>
             <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-                <a href="#" class="stat-card">
+                <a href="/admin/disputes" class="stat-card">
                     <div class="icon"><i class="fas fa-gavel"></i></div>
                     <h5>Policy Disputes</h5>
                     <p>Handle and resolve customer policy disputes.</p>
                 </a>
             </div>
             <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                <a href="#" class="stat-card">
+                <a href="/isa/audit-logs" class="stat-card">
                     <div class="icon"><i class="fas fa-history"></i></div>
                     <h5>User Activity Logs</h5>
                     <p>Review staff actions for audit purposes.</p>
