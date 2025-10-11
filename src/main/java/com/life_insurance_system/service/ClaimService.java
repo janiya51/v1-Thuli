@@ -20,4 +20,10 @@ public class ClaimService {
     public List<Claim> getAllClaims() {
         return claimRepository.findAll();
     }
+
+    public Claim createClaim(Claim claim) {
+        claim.setFilingDate(new java.sql.Timestamp(System.currentTimeMillis()));
+        claim.setClaimStatus(Claim.ClaimStatus.Filed);
+        return claimRepository.save(claim);
+    }
 }

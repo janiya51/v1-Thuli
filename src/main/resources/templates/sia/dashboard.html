@@ -148,11 +148,23 @@
         <div class="logo">
             <h4><i class="fas fa-user-tie"></i> SIA Portal</h4>
         </div>
+        <div class="p-3">
+            <form th:action="@{/search}" method="get" class="d-flex">
+                <input class="form-control me-2" type="search" name="keyword" placeholder="Search..." aria-label="Search">
+                <button class="btn btn-outline-light" type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
         <ul class="nav flex-column sidebar-nav">
             <li class="nav-item">
-                <a class="nav-link active" href="/SeniorInsuranceAdvisor/dashboard">
+                <a class="nav-link active" href="/sia/dashboard">
                     <i class="fas fa-tachometer-alt"></i>
                     <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/messages/inbox">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
                 </a>
             </li>
             <li class="nav-item">

@@ -20,4 +20,8 @@ public class SystemAnnouncementService {
     public List<SystemAnnouncement> getAllAnnouncements() {
         return systemAnnouncementRepository.findAll();
     }
+
+    public SystemAnnouncement createAnnouncement(SystemAnnouncement announcement) {
+        return systemAnnouncementRepository.save(announcement);
+    }
 }

@@ -50,7 +50,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr th:each="app : ${applications}" th:if="${app.currentStatus.name() == 'PendingSIA' or app.currentStatus.name() == 'Submitted'}">
+                        <tr th:each="app : ${applications}" th:if="${app.currentStatus.name() == 'PendingSIA'}">
                             <td th:text="${app.applicationId}"></td>
                             <td th:text="${app.user.firstName + ' ' + app.user.lastName}"></td>
                             <td th:text="${app.productType}"></td>
@@ -58,7 +58,7 @@
                             <td><span class="badge bg-primary" th:text="${app.currentStatus}"></span></td>
                             <td th:text="${#dates.format(app.submissionDate, 'yyyy-MM-dd HH:mm')}"></td>
                             <td>
-                                <a href="#" class="btn btn-sm btn-warning"><i class="fas fa-file-signature"></i> Assess</a>
+                                <a th:href="@{/sia/assess/{id}(id=${app.applicationId})}" class="btn btn-sm btn-warning"><i class="fas fa-file-signature"></i> Assess</a>
                             </td>
                         </tr>
                     </tbody>

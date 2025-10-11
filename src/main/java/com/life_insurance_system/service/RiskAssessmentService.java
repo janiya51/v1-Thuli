@@ -20,4 +20,8 @@ public class RiskAssessmentService {
     public List<RiskAssessment> getAllRiskAssessments() {
         return riskAssessmentRepository.findAll();
     }
+
+    public RiskAssessment createRiskAssessment(RiskAssessment riskAssessment) {
+        return riskAssessmentRepository.save(riskAssessment);
+    }
 }

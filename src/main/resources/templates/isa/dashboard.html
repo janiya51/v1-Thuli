@@ -146,15 +146,27 @@
         <div class="logo">
             <h4><i class="fas fa-cogs"></i> ISA Portal</h4>
         </div>
+        <div class="p-3">
+            <form th:action="@{/search}" method="get" class="d-flex">
+                <input class="form-control me-2" type="search" name="keyword" placeholder="Search..." aria-label="Search">
+                <button class="btn btn-outline-light" type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
         <ul class="nav flex-column sidebar-nav">
             <li class="nav-item">
-                <a class="nav-link active" href="/ITSystemAnalyst/dashboard">
+                <a class="nav-link active" href="/isa/dashboard">
                     <i class="fas fa-tachometer-alt"></i>
                     <span>Dashboard</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="/messages/inbox">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/isa/announcements">
                     <i class="fas fa-bullhorn"></i>
                     <span>Manage Announcements</span>
                 </a>
@@ -188,7 +200,7 @@
 
         <div class="row g-4">
             <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-                <a href="#" class="stat-card">
+                <a href="/isa/announcements" class="stat-card">
                     <div class="icon"><i class="fas fa-bullhorn"></i></div>
                     <h5>Manage Announcements</h5>
                     <p>Create, edit, and remove system-wide alerts.</p>

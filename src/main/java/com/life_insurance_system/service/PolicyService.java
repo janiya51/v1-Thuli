@@ -20,4 +20,16 @@ public class PolicyService {
     public List<Policy> getAllPolicies() {
         return policyRepository.findAll();
     }
+
+    public Policy createPolicy(Policy policy) {
+        return policyRepository.save(policy);
+    }
+
+    public List<Policy> getPoliciesByUser(com.life_insurance_system.model.User user) {
+        return policyRepository.findByApplicationUser(user);
+    }
+
+    public Policy getPolicyById(int id) {
+        return policyRepository.findById(id).orElse(null);
+    }
 }

@@ -20,4 +20,14 @@ public class PaymentService {
     public List<Payment> getAllPayments() {
         return paymentRepository.findAll();
     }
+
+    public Payment createPayment(Payment payment) {
+        return paymentRepository.save(payment);
+    }
+
+    public List<Payment> getPaymentsByPolicy(com.life_insurance_system.model.Policy policy) {
+        return paymentRepository.findAll().stream()
+                .filter(p -> p.getPolicy().getPolicyId() == policy.getPolicyId())
+                .collect(java.util.stream.Collectors.toList());
+    }
 }
