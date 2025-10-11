@@ -1,0 +1,23 @@
+package com.life_insurance_system.service;
+
+import com.life_insurance_system.model.Claim;
+import com.life_insurance_system.repository.ClaimRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ClaimService {
+
+    private final ClaimRepository claimRepository;
+
+    @Autowired
+    public ClaimService(ClaimRepository claimRepository) {
+        this.claimRepository = claimRepository;
+    }
+
+    public List<Claim> getAllClaims() {
+        return claimRepository.findAll();
+    }
+}
