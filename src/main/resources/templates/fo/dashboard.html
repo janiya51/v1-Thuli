@@ -172,25 +172,29 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="/fo/payments">
                     <i class="fas fa-money-bill-wave"></i>
                     <span>Process Payments</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="/fo/payouts">
                     <i class="fas fa-hand-holding-usd"></i>
                     <span>Process Claim Payouts</span>
                 </a>
             </li>
              <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="/fo/payment-history">
                     <i class="fas fa-history"></i>
                     <span>View Payment Histories</span>
                 </a>
             </li>
         </ul>
         <div class="logout-section">
+             <a class="nav-link text-center" href="/profile">
+                <i class="fas fa-user-circle"></i>
+                <span>My Profile</span>
+            </a>
              <a class="nav-link text-center" href="/logout">
                 <i class="fas fa-sign-out-alt"></i>
                 <span>Logout</span>
@@ -199,9 +203,15 @@
     </div>
 
     <div class="main-content">
-        <header class="page-header">
-            <h1 class="h2">Finance Officer Dashboard</h1>
-            <p>Welcome, <span th:text="${session.user != null ? session.user.firstName : 'FO'}"></span>! Manage all financial transactions.</p>
+        <header class="page-header d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="h2">Finance Officer Dashboard</h1>
+                <p>Welcome! Manage all financial transactions.</p>
+            </div>
+            <div class="text-end">
+                <h5 class="mb-0" th:text="${session.user != null ? session.user.firstName + ' ' + session.user.lastName : 'FO'}"></h5>
+                <small class="text-muted" th:text="${session.user != null ? session.user.role.roleName : 'Role'}"></small>
+            </div>
         </header>
 
         <div class="row g-4">
@@ -213,14 +223,14 @@
                 </a>
             </div>
             <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-                <a href="#" class="stat-card">
+                <a href="/fo/payments" class="stat-card">
                     <div class="icon"><i class="fas fa-money-bill-wave"></i></div>
                     <h5>Process Payments</h5>
                     <p>Record and manage incoming premium payments.</p>
                 </a>
             </div>
             <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                <a href="#" class="stat-card">
+                <a href="/fo/payouts" class="stat-card">
                     <div class="icon"><i class="fas fa-hand-holding-usd"></i></div>
                     <h5>Claim Payouts</h5>
                     <p>Execute and record payouts for approved claims.</p>

@@ -96,9 +96,20 @@ public class UserService {
         }
     }
 
+    public User updateUser(User user, String newPassword) {
+        if (newPassword != null && !newPassword.isEmpty()) {
+            user.setPassword(newPassword);
+        }
+        return userRepository.save(user);
+    }
+
     public java.util.List<User> searchUsers(String keyword) {
         return userRepository.findAll().stream()
                 .filter(user -> user.getUsername().contains(keyword) || user.getFirstName().contains(keyword) || user.getLastName().contains(keyword))
                 .collect(java.util.stream.Collectors.toList());
+    }
+
+    public User getUserById(int id) {
+        return userRepository.findById(id).orElse(null);
     }
 }

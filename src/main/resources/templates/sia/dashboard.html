@@ -174,19 +174,23 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="/sia/claims">
                     <i class="fas fa-balance-scale"></i>
                     <span>Assess Claims</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="/sia/reports">
                     <i class="fas fa-file-signature"></i>
                     <span>Risk Assessment Reports</span>
                 </a>
             </li>
         </ul>
         <div class="logout-section">
+             <a class="nav-link text-center" href="/profile">
+                <i class="fas fa-user-circle"></i>
+                <span>My Profile</span>
+            </a>
              <a class="nav-link text-center" href="/logout">
                 <i class="fas fa-sign-out-alt"></i>
                 <span>Logout</span>
@@ -195,9 +199,15 @@
     </div>
 
     <div class="main-content">
-        <header class="page-header">
-            <h1 class="h2">Senior Insurance Advisor Dashboard</h1>
-            <p>Welcome, <span th:text="${session.user != null ? session.user.firstName : 'SIA'}"></span>! Assess risks and make policy decisions.</p>
+        <header class="page-header d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="h2">Senior Insurance Advisor Dashboard</h1>
+                <p>Welcome! Assess risks and make policy decisions.</p>
+            </div>
+            <div class="text-end">
+                <h5 class="mb-0" th:text="${session.user != null ? session.user.firstName + ' ' + session.user.lastName : 'SIA'}"></h5>
+                <small class="text-muted" th:text="${session.user != null ? session.user.role.roleName : 'Role'}"></small>
+            </div>
         </header>
 
         <div class="row g-4">
@@ -209,14 +219,14 @@
                 </a>
             </div>
             <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-                <a href="#" class="stat-card">
+                <a href="/sia/claims" class="stat-card">
                     <div class="icon"><i class="fas fa-balance-scale"></i></div>
                     <h5>Assess Claims</h5>
                     <p>Review submitted claims for final decisions.</p>
                 </a>
             </div>
             <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-                <a href="#" class="stat-card">
+                <a href="/sia/reports" class="stat-card">
                     <div class="icon"><i class="fas fa-file-signature"></i></div>
                     <h5>Assessment Reports</h5>
                     <p>Create and manage risk assessment documents.</p>

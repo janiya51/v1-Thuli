@@ -77,8 +77,8 @@
                                         <td th:text="${ann.isa.username}"></td>
                                         <td th:text="${#dates.format(ann.expiryDate, 'yyyy-MM-dd')}"></td>
                                         <td>
-                                            <a href="#" class="btn btn-sm btn-outline-primary">Edit</a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger">Delete</a>
+                                            <a th:href="@{/isa/announcements/edit/{id}(id=${ann.announcementId})}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                            <a th:href="@{/isa/announcements/delete/{id}(id=${ann.announcementId})}" class="btn btn-sm btn-outline-danger">Delete</a>
                                         </td>
                                     </tr>
                                 </tbody>

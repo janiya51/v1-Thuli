@@ -23,7 +23,12 @@ import com.life_insurance_system.service.RiskAssessmentService;
 import com.life_insurance_system.model.InternalMessage;
 import com.life_insurance_system.service.BeneficiaryService;
 import com.life_insurance_system.model.Beneficiary;
+import com.life_insurance_system.model.Role;
 import com.life_insurance_system.service.InternalMessageService;
+import com.life_insurance_system.model.PolicyDispute;
+import com.life_insurance_system.service.AuditLogService;
+import com.life_insurance_system.service.CustomerDetailService;
+import com.life_insurance_system.service.PolicyDisputeService;
 import com.life_insurance_system.service.SystemAnnouncementService;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -62,6 +67,18 @@ public class WebController {
 
     @Autowired
     private BeneficiaryService beneficiaryService;
+
+    @Autowired
+    private AuditLogService auditLogService;
+
+    @Autowired
+    private PolicyDisputeService policyDisputeService;
+
+    @Autowired
+    private CustomerDetailService customerDetailService;
+
+    @Autowired
+    private com.life_insurance_system.repository.RoleRepository roleRepository;
 
     @GetMapping("/")
     public String home() {
@@ -205,7 +222,7 @@ public class WebController {
             return "redirect:/login";
         }
         model.addAttribute("claim", new com.life_insurance_system.model.Claim());
-        model.addAttribute("policies", policyService.getPoliciesByUser(user));
+        model.addAttribute("policies", policyService.getActivePoliciesByUser(user));
         return "customer/file_claim";
     }
 
@@ -220,6 +237,12 @@ public class WebController {
             redirectAttributes.addFlashAttribute("error", "Policy not found!");
         }
         return "redirect:/customer/dashboard";
+    }
+
+    @GetMapping("/customer/announcements")
+    public String viewAnnouncements(Model model) {
+        model.addAttribute("announcements", systemAnnouncementService.getAllAnnouncements());
+        return "customer/view_announcements";
     }
 
 
@@ -317,6 +340,19 @@ public class WebController {
         return "redirect:/cse/applications";
     }
 
+    @GetMapping("/cse/review-updates")
+    public String reviewCustomerUpdates(Model model) {
+        model.addAttribute("customerDetails", customerDetailService.getPendingCustomerDetails());
+        return "cse/review_updates";
+    }
+
+    @GetMapping("/cse/review-updates/approve/{id}")
+    public String approveCustomerUpdate(@PathVariable int id, RedirectAttributes redirectAttributes) {
+        customerDetailService.approveCustomerUpdate(id);
+        redirectAttributes.addFlashAttribute("success", "Customer update approved successfully!");
+        return "redirect:/cse/review-updates";
+    }
+
 
     // SIA Functionality
     @GetMapping("/sia/applications")
@@ -355,6 +391,18 @@ public class WebController {
         }
 
         return "redirect:/sia/applications";
+    }
+
+    @GetMapping("/sia/claims")
+    public String viewSiaClaims(Model model) {
+        model.addAttribute("claims", claimService.getAllClaims());
+        return "sia/view_claims";
+    }
+
+    @GetMapping("/sia/reports")
+    public String viewSiaReports(Model model) {
+        model.addAttribute("assessments", riskAssessmentService.getAllRiskAssessments());
+        return "sia/view_reports";
     }
 
     // FO Functionality
@@ -396,6 +444,24 @@ public class WebController {
         return "redirect:/fo/applications";
     }
 
+    @GetMapping("/fo/payments")
+    public String processPayments(Model model) {
+        model.addAttribute("policies", policyService.getAllPolicies());
+        return "fo/process_payments";
+    }
+
+    @GetMapping("/fo/payouts")
+    public String processPayouts(Model model) {
+        model.addAttribute("claims", claimService.getAllClaims().stream().filter(c -> c.getClaimStatus() == com.life_insurance_system.model.Claim.ClaimStatus.Approved).collect(java.util.stream.Collectors.toList()));
+        return "fo/process_payouts";
+    }
+
+    @GetMapping("/fo/payment-history")
+    public String viewPaymentHistory(Model model) {
+        model.addAttribute("payments", paymentService.getAllPayments());
+        return "fo/view_payment_history";
+    }
+
     // ISA Functionality
     @GetMapping("/isa/announcements")
     public String manageAnnouncements(Model model) {
@@ -414,6 +480,37 @@ public class WebController {
         systemAnnouncementService.createAnnouncement(announcement);
         redirectAttributes.addFlashAttribute("success", "Announcement created successfully!");
         return "redirect:/isa/announcements";
+    }
+
+    @GetMapping("/isa/announcements/edit/{id}")
+    public String editAnnouncementPage(@PathVariable int id, Model model) {
+        model.addAttribute("announcement", systemAnnouncementService.getAnnouncementById(id));
+        return "isa/edit_announcement";
+    }
+
+    @PostMapping("/isa/announcements/edit")
+    public String editAnnouncement(@ModelAttribute SystemAnnouncement announcement, HttpSession session, RedirectAttributes redirectAttributes) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+        announcement.setIsa(user);
+        systemAnnouncementService.updateAnnouncement(announcement);
+        redirectAttributes.addFlashAttribute("success", "Announcement updated successfully!");
+        return "redirect:/isa/announcements";
+    }
+
+    @GetMapping("/isa/announcements/delete/{id}")
+    public String deleteAnnouncement(@PathVariable int id, RedirectAttributes redirectAttributes) {
+        systemAnnouncementService.deleteAnnouncement(id);
+        redirectAttributes.addFlashAttribute("success", "Announcement deleted successfully!");
+        return "redirect:/isa/announcements";
+    }
+
+    @GetMapping("/isa/audit-logs")
+    public String viewAuditLogs(Model model) {
+        model.addAttribute("auditLogs", auditLogService.getAllAuditLogs());
+        return "isa/view_audit_logs";
     }
 
     // Admin Functionality
@@ -435,6 +532,73 @@ public class WebController {
         userService.deactivateUser(id);
         redirectAttributes.addFlashAttribute("success", "Staff account deactivated successfully!");
         return "redirect:/admin/staff";
+    }
+
+    @GetMapping("/admin/staff/edit/{id}")
+    public String editStaffPage(@PathVariable int id, Model model) {
+        User user = userService.getUserById(id);
+        model.addAttribute("user", user);
+        model.addAttribute("roles", roleRepository.findAll());
+        return "admin/edit_staff";
+    }
+
+    @PostMapping("/admin/staff/edit")
+    public String editStaff(User user, @RequestParam("roleId") int roleId, @RequestParam(value = "newPassword", required = false) String newPassword, HttpSession session, RedirectAttributes redirectAttributes) {
+        User loggedInUser = (User) session.getAttribute("user");
+        User existingUser = userService.getUserById(user.getUserId());
+
+        if (existingUser != null && existingUser.getRole().getRoleName().equals("HR/Admin Manager") && loggedInUser.getUserId() != existingUser.getUserId()) {
+            redirectAttributes.addFlashAttribute("error", "Cannot edit another admin's account.");
+            return "redirect:/admin/staff";
+        }
+
+        if (loggedInUser.getUserId() == user.getUserId() && loggedInUser.getRole().getRoleId() != roleId) {
+            redirectAttributes.addFlashAttribute("error", "Admin cannot change their own role.");
+            return "redirect:/admin/staff";
+        }
+
+        if (existingUser != null) {
+            existingUser.setFirstName(user.getFirstName());
+            existingUser.setLastName(user.getLastName());
+            existingUser.setEmail(user.getEmail());
+            Role role = roleRepository.findById(roleId).orElse(null);
+            if (role != null) {
+                existingUser.setRole(role);
+            }
+            userService.updateUser(existingUser, newPassword);
+            redirectAttributes.addFlashAttribute("success", "Staff account updated successfully!");
+        } else {
+            redirectAttributes.addFlashAttribute("error", "User not found!");
+        }
+
+        return "redirect:/admin/staff";
+    }
+
+    @GetMapping("/admin/disputes")
+    public String manageDisputes(Model model) {
+        model.addAttribute("disputes", policyDisputeService.getAllPolicyDisputes());
+        model.addAttribute("newDispute", new PolicyDispute());
+        model.addAttribute("policies", policyService.getAllPolicies());
+        return "admin/manage_disputes";
+    }
+
+    @PostMapping("/admin/disputes/create")
+    public String createDispute(@ModelAttribute PolicyDispute newDispute, @RequestParam("policyId") int policyId, HttpSession session, RedirectAttributes redirectAttributes) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+        Policy policy = policyService.getPolicyById(policyId);
+        if (policy != null) {
+            newDispute.setPolicy(policy);
+            newDispute.setAdmin(user);
+            newDispute.setResolutionStatus(PolicyDispute.ResolutionStatus.Open);
+            policyDisputeService.createPolicyDispute(newDispute);
+            redirectAttributes.addFlashAttribute("success", "Dispute created successfully!");
+        } else {
+            redirectAttributes.addFlashAttribute("error", "Policy not found!");
+        }
+        return "redirect:/admin/disputes";
     }
 
     // Messaging Functionality
@@ -478,5 +642,54 @@ public class WebController {
     public String search(@RequestParam("keyword") String keyword, Model model) {
         model.addAttribute("users", userService.searchUsers(keyword));
         return "search_results";
+    }
+
+    // Profile Management
+    @GetMapping("/profile")
+    public String profilePage(Model model, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+        model.addAttribute("user", user);
+        String dashboardUrl = "/" + user.getRole().getRoleName().toLowerCase().replace(" ", "").replace("/", "and") + "/dashboard";
+        model.addAttribute("dashboardUrl", dashboardUrl);
+        if (user.getRole().getRoleName().equals("Customer")) {
+            model.addAttribute("customerDetail", customerDetailService.getCustomerDetailByUser(user));
+        }
+        return "profile";
+    }
+
+    @PostMapping("/profile/update")
+    public String updateProfile(@ModelAttribute User user, @RequestParam(value = "newPassword", required = false) String newPassword,
+                                @RequestParam(value = "phoneNumber", required = false) String phoneNumber,
+                                @RequestParam(value = "address", required = false) String address,
+                                HttpSession session, RedirectAttributes redirectAttributes) {
+        User sessionUser = (User) session.getAttribute("user");
+        if (sessionUser == null) {
+            return "redirect:/login";
+        }
+
+        // Update user details
+        sessionUser.setFirstName(user.getFirstName());
+        sessionUser.setLastName(user.getLastName());
+        sessionUser.setEmail(user.getEmail());
+
+        userService.updateUser(sessionUser, newPassword);
+
+        // Update customer details if applicable
+        if (sessionUser.getRole().getRoleName().equals("Customer")) {
+            CustomerDetail customerDetail = customerDetailService.getCustomerDetailByUser(sessionUser);
+            if(customerDetail != null) {
+                customerDetail.setPhoneNumber(phoneNumber);
+                customerDetail.setAddress(address);
+                customerDetail.setPendingReview(true);
+                customerDetailService.updateCustomerDetail(customerDetail);
+            }
+        }
+
+        redirectAttributes.addFlashAttribute("success", "Profile updated successfully!");
+
+        return "redirect:/profile";
     }
 }
