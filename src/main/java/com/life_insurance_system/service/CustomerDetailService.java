@@ -1,6 +1,7 @@
 package com.life_insurance_system.service;
 
 import com.life_insurance_system.model.CustomerDetail;
+import com.life_insurance_system.model.User;
 import com.life_insurance_system.repository.CustomerDetailRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
