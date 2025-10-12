@@ -141,19 +141,6 @@ public class WebController {
         return "redirect:/login";
     }
 
-    // Dashboards for different roles
-    @GetMapping("/customer/dashboard")
-    public String customerDashboard() { return "customer/dashboard"; }
-    @GetMapping("/cse/dashboard")
-    public String cseDashboard() { return "cse/dashboard"; }
-    @GetMapping("/sia/dashboard")
-    public String siaDashboard() { return "sia/dashboard"; }
-    @GetMapping("/fo/dashboard")
-    public String foDashboard() { return "fo/dashboard"; }
-    @GetMapping("/isa/dashboard")
-    public String isaDashboard() { return "isa/dashboard"; }
-    @GetMapping("/admin/dashboard")
-    public String adminDashboard() { return "admin/dashboard"; }
 
 
 
