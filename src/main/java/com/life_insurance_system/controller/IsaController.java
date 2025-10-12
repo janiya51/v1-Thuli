@@ -21,10 +21,6 @@ public class IsaController {
     @Autowired
     private AuditLogService auditLogService;
 
-    @GetMapping("/dashboard")
-    public String isaDashboard() {
-        return "isa/dashboard";
-    }
 
     @GetMapping("/announcements")
     public String manageAnnouncements(Model model) {
@@ -71,14 +67,9 @@ public class IsaController {
     }
 
     @GetMapping("/audit-logs")
-    public String viewAuditLogs(Model model, HttpSession session) {
-        User user = (User) session.getAttribute("user");
-        if (user == null) {
-            return "redirect:/login";
-        }
-        String dashboardUrl = "/" + user.getRole().getRoleName().toLowerCase().replace(" ", "").replace("/", "and") + "/dashboard";
-        model.addAttribute("dashboardUrl", dashboardUrl);
+    public String viewAuditLogs(Model model) {
         model.addAttribute("auditLogs", auditLogService.getAllAuditLogs());
+        model.addAttribute("dashboardUrl", "/isa/dashboard");
         return "isa/view_audit_logs";
     }
 }

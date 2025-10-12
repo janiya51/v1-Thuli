@@ -161,4 +161,11 @@ public class AdminController {
         redirectAttributes.addFlashAttribute("success", "Dispute deleted successfully!");
         return "redirect:/admin/disputes";
     }
+
+    @GetMapping("/audit-logs")
+    public String viewAuditLogs(Model model) {
+        model.addAttribute("logs", auditLogService.getAllAuditLogs());
+        model.addAttribute("dashboardUrl", "/admin/dashboard");
+        return "admin/audit_logs";
+    }
 }

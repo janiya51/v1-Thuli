@@ -41,4 +41,11 @@ public class InternalMessageService {
     public InternalMessage getMessageById(int id) {
         return internalMessageRepository.findById(id).orElse(null);
     }
+
+    public void markMessageAsRead(InternalMessage message, User currentUser) {
+        if (message != null && message.getReceiver().equals(currentUser)) {
+            message.setRead(true);
+            internalMessageRepository.save(message);
+        }
+    }
 }
