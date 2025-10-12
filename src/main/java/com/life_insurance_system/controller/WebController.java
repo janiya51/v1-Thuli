@@ -141,15 +141,6 @@ public class WebController {
         return "redirect:/login";
     }
 
-
-
-
-
-
-
-
-
-
     // Messaging Functionality
     @GetMapping("/messages/inbox")
     public String viewInbox(Model model, HttpSession session) {
@@ -179,13 +170,14 @@ public class WebController {
     }
 
     @GetMapping("/messages/view/{id}")
-    public String viewMessage(@PathVariable int id, Model model) {
-        InternalMessage message = internalMessageService.getMessageById(id);
-        if (message != null) {
-            message.setRead(true);
-            internalMessageService.sendMessage(message); // This will update
-            model.addAttribute("message", message);
+    public String viewMessage(@PathVariable int id, Model model, HttpSession session) {
+        User currentUser = (User) session.getAttribute("user");
+        if (currentUser == null) {
+            return "redirect:/login";
         }
+        InternalMessage message = internalMessageService.getMessageById(id);
+        internalMessageService.markMessageAsRead(message, currentUser);
+        model.addAttribute("message", message);
         return "messaging/view_message";
     }
 
