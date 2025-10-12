@@ -96,6 +96,18 @@ public class UserService {
         }
     }
 
+    public void deleteUser(int userId) {
+        userRepository.deleteById(userId);
+    }
+
+    public void activateUser(int userId) {
+        User user = userRepository.findById(userId).orElse(null);
+        if (user != null) {
+            user.setActive(true);
+            userRepository.save(user);
+        }
+    }
+
     public User updateUser(User user, String newPassword) {
         if (newPassword != null && !newPassword.isEmpty()) {
             user.setPassword(newPassword);

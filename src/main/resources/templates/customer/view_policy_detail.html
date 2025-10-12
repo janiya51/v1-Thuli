@@ -30,6 +30,7 @@
     </style>
 </head>
 <body>
+    <div th:replace="~{sidebar :: sidebar(activePage='policies', roleName='Customer')}"></div>
     <div class="main-content">
         <div class="details-container" th:if="${policy}">
             <h2 class="mb-4">Policy Details for #<span th:text="${policy.policyNumber}"></span></h2>

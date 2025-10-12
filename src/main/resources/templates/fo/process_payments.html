@@ -30,6 +30,7 @@
     </style>
 </head>
 <body>
+    <div th:replace="~{sidebar :: sidebar(activePage='payments', roleName='Finance Officer')}"></div>
     <div class="main-content">
         <div class="table-container">
             <h2 class="mb-4">Process Premium Payments</h2>
@@ -51,7 +52,11 @@
                             <td th:text="${'$' + #numbers.formatDecimal(policy.annualPremium, 0, 'COMMA', 2, 'POINT')}"></td>
                             <td><span class="badge bg-success" th:text="${policy.policyStatus}"></span></td>
                             <td>
-                                <a href="#" class="btn btn-sm btn-success">Record Payment</a>
+                                <form th:action="@{/fo/record-payment}" method="post" class="d-inline">
+                                    <input type="hidden" name="policyId" th:value="${policy.policyId}" />
+                                    <input type="hidden" name="amount" th:value="${policy.annualPremium}" />
+                                    <button type="submit" class="btn btn-sm btn-success">Record Payment</button>
+                                </form>
                             </td>
                         </tr>
                     </tbody>

@@ -33,6 +33,7 @@
     </style>
 </head>
 <body>
+    <div th:replace="~{sidebar :: sidebar(activePage='staff', roleName='HR/Admin Manager')}"></div>
     <div class="main-content">
         <div class="container-fluid">
             <div class="row g-4">
@@ -64,11 +65,7 @@
                              <div class="mb-3">
                                 <label for="role" class="form-label">Role</label>
                                 <select class="form-select" id="role" name="roleId" required>
-                                    <option value="2">Customer Service Executive</option>
-                                    <option value="3">Senior Insurance Advisor</option>
-                                    <option value="4">Finance Officer</option>
-                                    <option value="5">HR/Admin Manager</option>
-                                    <option value="6">IT System Analyst</option>
+                                    <option th:each="role : ${roles}" th:value="${role.roleId}" th:text="${role.roleName}" th:if="${role.roleId != 1}"></option>
                                 </select>
                             </div>
                             <button type="submit" class="btn" style="background-color: var(--primary-color); color: #fff;">Create Account</button>
@@ -103,7 +100,9 @@
                                         </td>
                                         <td>
                                             <a th:href="@{/admin/staff/edit/{id}(id=${user.userId})}" class="btn btn-sm btn-outline-primary">Edit</a>
-                                            <a th:href="@{/admin/staff/deactivate/{id}(id=${user.userId})}" class="btn btn-sm btn-outline-danger">Deactivate</a>
+                                            <a th:if="${user.isActive}" th:href="@{/admin/staff/deactivate/{id}(id=${user.userId})}" class="btn btn-sm btn-outline-warning">Deactivate</a>
+                                            <a th:unless="${user.isActive}" th:href="@{/admin/staff/activate/{id}(id=${user.userId})}" class="btn btn-sm btn-outline-success">Activate</a>
+                                            <a th:href="@{/admin/staff/delete/{id}(id=${user.userId})}" class="btn btn-sm btn-outline-danger">Delete</a>
                                         </td>
                                     </tr>
                                 </tbody>

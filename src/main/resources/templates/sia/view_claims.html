@@ -30,6 +30,7 @@
     </style>
 </head>
 <body>
+    <div th:replace="~{sidebar :: sidebar(activePage='claims', roleName='Senior Insurance Advisor')}"></div>
     <div class="main-content">
         <div class="table-container">
             <h2 class="mb-4">Claims Awaiting Assessment</h2>
@@ -53,7 +54,7 @@
                             <td th:text="${#dates.format(claim.filingDate, 'yyyy-MM-dd HH:mm')}"></td>
                             <td><span class="badge bg-warning text-dark" th:text="${claim.claimStatus}"></span></td>
                             <td>
-                                <a href="#" class="btn btn-sm btn-primary">Assess</a>
+                                <a th:href="@{/sia/claim/assess/{id}(id=${claim.claimId})}" class="btn btn-sm btn-primary">Assess</a>
                             </td>
                         </tr>
                     </tbody>

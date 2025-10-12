@@ -30,6 +30,7 @@
     </style>
 </head>
 <body>
+    <div th:replace="~{sidebar :: sidebar(activePage='payouts', roleName='Finance Officer')}"></div>
     <div class="main-content">
         <div class="table-container">
             <h2 class="mb-4">Process Claim Payouts</h2>
@@ -53,7 +54,10 @@
                             <td th:text="${'$' + #numbers.formatDecimal(claim.payoutAmount, 0, 'COMMA', 2, 'POINT')}"></td>
                             <td><span class="badge bg-success" th:text="${claim.claimStatus}"></span></td>
                             <td>
-                                <a href="#" class="btn btn-sm btn-success">Process Payout</a>
+                                <form th:action="@{/fo/process-payout}" method="post" class="d-inline">
+                                    <input type="hidden" name="claimId" th:value="${claim.claimId}" />
+                                    <button type="submit" class="btn btn-sm btn-success">Process Payout</button>
+                                </form>
                             </td>
                         </tr>
                     </tbody>

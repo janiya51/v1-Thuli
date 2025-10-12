@@ -32,6 +32,7 @@
     </style>
 </head>
 <body>
+    <div th:replace="~{sidebar :: sidebar(activePage='messages', roleName=${session.user.role.roleName})}"></div>
     <div class="main-content">
         <div class="form-container">
             <h2 class="mb-4 text-center">Compose New Message</h2>
