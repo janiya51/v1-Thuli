@@ -26,4 +26,12 @@ public class ClaimService {
         claim.setClaimStatus(Claim.ClaimStatus.Filed);
         return claimRepository.save(claim);
     }
+
+    public Claim getClaimById(int id) {
+        return claimRepository.findById(id).orElse(null);
+    }
+
+    public Claim updateClaim(Claim claim) {
+        return claimRepository.save(claim);
+    }
 }

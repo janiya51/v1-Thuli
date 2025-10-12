@@ -24,4 +24,16 @@ public class PolicyDisputeService {
     public PolicyDispute createPolicyDispute(PolicyDispute policyDispute) {
         return policyDisputeRepository.save(policyDispute);
     }
+
+    public PolicyDispute getPolicyDisputeById(int id) {
+        return policyDisputeRepository.findById(id).orElse(null);
+    }
+
+    public void deletePolicyDispute(int id) {
+        policyDisputeRepository.deleteById(id);
+    }
+
+    public PolicyDispute updatePolicyDispute(PolicyDispute policyDispute) {
+        return policyDisputeRepository.save(policyDispute);
+    }
 }

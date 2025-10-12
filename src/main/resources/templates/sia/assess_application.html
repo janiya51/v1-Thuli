@@ -32,6 +32,7 @@
     </style>
 </head>
 <body>
+    <div th:replace="~{sidebar :: sidebar(activePage='applications', roleName='Senior Insurance Advisor')}"></div>
     <div class="main-content">
         <div class="form-container" th:if="${riskAssessment != null && riskAssessment.application != null}">
             <h2 class="mb-4">Risk Assessment for Application #<span th:text="${riskAssessment.application.applicationId}"></span></h2>

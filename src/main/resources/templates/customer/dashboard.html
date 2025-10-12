@@ -165,59 +165,7 @@
 <body>
     <button class="mobile-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
 
-    <div class="sidebar" id="sidebar">
-        <div class="logo">
-            <h4><i class="fas fa-shield-heart"></i> LIMS</h4>
-        </div>
-        <ul class="nav flex-column sidebar-nav">
-            <li class="nav-item">
-                <a class="nav-link active" href="/customer/dashboard">
-                    <i class="fas fa-tachometer-alt"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/customer/apply">
-                    <i class="fas fa-file-alt"></i>
-                    <span>Apply for Policy</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/customer/policies">
-                    <i class="fas fa-history"></i>
-                    <span>View Policies & History</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/customer/file-claim">
-                    <i class="fas fa-hands-helping"></i>
-                    <span>File a Claim</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <i class="fas fa-user-edit"></i>
-                    <span>Update Profile</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/customer/announcements">
-                    <i class="fas fa-bullhorn"></i>
-                    <span>Announcements</span>
-                </a>
-            </li>
-        </ul>
-        <div class="logout-section">
-            <a class="nav-link text-center" href="/profile">
-                <i class="fas fa-user-circle"></i>
-                <span>My Profile</span>
-            </a>
-             <a class="nav-link text-center" href="/logout">
-                <i class="fas fa-sign-out-alt"></i>
-                <span>Logout</span>
-            </a>
-        </div>
-    </div>
+    <div th:replace="~{sidebar :: sidebar(activePage='dashboard', roleName='Customer')}"></div>
 
     <div class="main-content">
         <header class="page-header d-flex justify-content-between align-items-center">
@@ -254,7 +202,7 @@
                 </a>
             </div>
              <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
-                <a href="#" class="stat-card">
+                <a href="/profile" class="stat-card">
                     <div class="icon"><i class="fas fa-user-edit"></i></div>
                     <h5>Update My Profile</h5>
                     <p>Change your contact and personal info.</p>

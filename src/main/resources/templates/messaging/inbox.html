@@ -30,11 +30,15 @@
     </style>
 </head>
 <body>
+    <div th:replace="~{sidebar :: sidebar(activePage='messages', roleName=${session.user.role.roleName})}"></div>
     <div class="main-content">
         <div class="table-container">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="mb-0">Inbox</h2>
-                <a href="/messages/compose" class="btn" style="background-color: var(--primary-color); color: #fff;">Compose Message</a>
+                <div>
+                    <a href="/messages/sent" class="btn btn-outline-secondary">View Sent</a>
+                    <a href="/messages/compose" class="btn" style="background-color: var(--primary-color); color: #fff;">Compose Message</a>
+                </div>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover">
@@ -51,7 +55,7 @@
                             <td th:text="${msg.sender.username}"></td>
                             <td th:text="${msg.subject}"></td>
                             <td th:text="${#dates.format(msg.sentTimestamp, 'yyyy-MM-dd HH:mm')}"></td>
-                            <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                            <td><a th:href="@{/messages/view/{id}(id=${msg.messageId})}" class="btn btn-sm btn-outline-primary">View</a></td>
                         </tr>
                     </tbody>
                 </table>

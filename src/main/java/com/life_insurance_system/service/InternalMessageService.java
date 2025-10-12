@@ -27,14 +27,18 @@ public class InternalMessageService {
     }
 
     public List<InternalMessage> getInbox(User user) {
-        return internalMessageRepository.findAll().stream()
-                .filter(m -> m.getReceiver().getUserId() == user.getUserId())
-                .collect(java.util.stream.Collectors.toList());
+        return internalMessageRepository.findByReceiver(user);
     }
 
     public List<InternalMessage> getSentMessages(User user) {
-        return internalMessageRepository.findAll().stream()
-                .filter(m -> m.getSender().getUserId() == user.getUserId())
-                .collect(java.util.stream.Collectors.toList());
+        return internalMessageRepository.findBySender(user);
+    }
+
+    public List<InternalMessage> getAllMessages() {
+        return internalMessageRepository.findAll();
+    }
+
+    public InternalMessage getMessageById(int id) {
+        return internalMessageRepository.findById(id).orElse(null);
     }
 }

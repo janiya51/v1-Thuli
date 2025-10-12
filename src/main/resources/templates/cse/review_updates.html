@@ -30,6 +30,7 @@
     </style>
 </head>
 <body>
+    <div th:replace="~{sidebar :: sidebar(activePage='review-updates', roleName='Customer Service Executive')}"></div>
     <div class="main-content">
         <div class="table-container">
             <h2 class="mb-4">Customer Updates for Review</h2>
@@ -49,7 +50,7 @@
                             <td th:text="${detail.phoneNumber}"></td>
                             <td th:text="${detail.address}"></td>
                             <td>
-                                <a href="#" class="btn btn-sm btn-success">Approve</a>
+                                <a th:href="@{/cse/review-updates/approve/{id}(id=${detail.customerDetailId})}" class="btn btn-sm btn-success">Approve</a>
                             </td>
                         </tr>
                     </tbody>
